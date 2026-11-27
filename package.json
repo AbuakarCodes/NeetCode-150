@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev":"nodemon  ./src/BinarySearch/minRotatedArray.js"
+    "dev":"nodemon  ./src/BinarySearch/serchinRotatedArray.js"
   },
   "keywords": [],
   "author": "",
