@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev":"nodemon  ./src/LinkedList/mergeTwoSortedLinkedLists.js"
+    "dev":"nodemon  ./src/LinkedList/hasCycle.js"
   },
   "keywords": [],
   "author": "",
