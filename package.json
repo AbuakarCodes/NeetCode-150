@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev":"nodemon  ./src/BinarySearch/timeBasedKey-ValueStore.js"
+    "dev":"nodemon  ./src/LinkedList/ReverseLinkedList.js"
   },
   "keywords": [],
   "author": "",
