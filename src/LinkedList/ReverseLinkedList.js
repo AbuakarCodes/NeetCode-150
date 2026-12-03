@@ -29,24 +29,40 @@ export class LinkedList {
     }
   }
 
-  reverse() {
-    let current = this.head
+  // reverse() {
+  //   let current = this.head
 
-    if (!current?.next) return // Edge case if head is not a valid node
+  //   if (!current?.next) return // Edge case if head is not a valid node
 
-    let arr = []
+  //   let arr = []
+
+  //   while (current != null) {
+  //     arr.push(current)
+  //     current = current.next
+  //   }
+
+  //   for (let i = arr.length - 1; i >= 0; i--) {
+  //     if (i === 0) arr[i].next = null
+  //     else arr[i].next = arr[i - 1]
+  //   }
+
+  //   this.head = arr[arr.length - 1]
+  // }
+  reverse(){
+    let current = this.head 
+    let prev = null 
+    let next = null 
 
     while (current != null) {
-      arr.push(current)
-      current = current.next
+      next = current.next 
+      current.next = prev
+  
+      prev = current
+      current = next
     }
 
-    for (let i = arr.length - 1; i >= 0; i--) {
-      if (i === 0) arr[i].next = null
-      else arr[i].next = arr[i - 1]
-    }
+    this.head = prev
 
-    this.head = arr[arr.length - 1]
   }
 }
 
@@ -58,9 +74,9 @@ export class Node {
 }
 const list = new LinkedList()
 
-// list.append(10)
-// list.append(20)
-// list.append(30)
+list.append(10)
+list.append(20)
+list.append(30)
 
-// list.reverse()
-// list.traverse()
+list.reverse()
+list.traverse()
