@@ -1,4 +1,4 @@
-import { LinkedList, Node } from "./ReverseLinkedList.js"
+import { LinkedList, Node } from "./index.LinkedList.js" 
 
 const list1 = new LinkedList()
 const list2 = new LinkedList()

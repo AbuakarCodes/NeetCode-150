@@ -1,4 +1,4 @@
-export class LinkedList {
+ class LinkedList {
   constructor() {
     this.head = null
   }
@@ -66,7 +66,7 @@ export class LinkedList {
   }
 }
 
-export class Node {
+ class Node {
   constructor(value) {
     this.value = value
     this.next = null
@@ -78,5 +78,3 @@ list.append(10)
 list.append(20)
 list.append(30)
 
-list.reverse()
-list.traverse()

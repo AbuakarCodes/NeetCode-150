@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev":"nodemon  ./src/LinkedList/ReverseLinkedList.js"
+    "dev":"nodemon  ./src/LinkedList/ReorderLinkedList.js"
   },
   "keywords": [],
   "author": "",
