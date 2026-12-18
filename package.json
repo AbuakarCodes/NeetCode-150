@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev":"nodemon  ./src/LinkedList/removeNthElement.js"
+    "dev":"nodemon  ./src/LinkedList/AddTwoNumbers.js"
   },
   "keywords": [],
   "author": "",
