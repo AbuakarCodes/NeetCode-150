@@ -31,64 +31,63 @@ put(5, 500) → [4, 3, 5]       // 1 evicted (LRU)
 
 */
 
-
 class LRUCache {
-    constructor(capacity) {
-        this.cache = new Map();
-        this.capacity = capacity;
+  constructor(capacity) {
+    this.cache = new Map()
+    this.capacity = capacity
+  }
+  get(key) {
+    if (!this.cache.has(key)) return -1
+
+    const value = this.cache.get(key)
+
+    this.cache.delete(key)
+    this.cache.set(key, value)
+
+    return value
+  }
+
+  put(key, value) {
+    if (this.cache.has(key)) {
+      this.cache.delete(key)
+      this.cache.set(key, value)
+      return
     }
-    get(key) {
-        if (!this.cache.has(key)) return -1;
 
-        const value = this.cache.get(key);
-
-        this.cache.delete(key);
-        this.cache.set(key, value);
-
-        return value;
+    if (this.cache.size >= this.capacity) {
+      const oldest = this.cache.keys().next().value
+      this.cache.delete(oldest)
+      this.cache.set(key, value)
+    } else {
+      this.cache.set(key, value)
     }
-
-    put(key, value) {
-        if (this.cache.has(key)) {
-            this.cache.delete(key);
-            this.cache.set(key, value);
-            return;
-        }
-
-        if (this.cache.size >= this.capacity) {
-            const oldest = this.cache.keys().next().value;
-            this.cache.delete(oldest);
-            this.cache.set(key, value);
-        } else {
-            this.cache.set(key, value);
-        }
-    }
+  }
 }
 
-const lru = new LRUCache(2);
+const lru = new LRUCache(2)
 
-lru.put(1, 100);
-lru.put(2, 200);
+lru.put(1, 100)
+lru.put(2, 200)
 
-console.log(lru.get(1)); // 100
+console.log(lru.get(1)) // 100
 // Order: [2, 1]
 
-lru.put(3, 300);
+lru.put(3, 300)
 // Evicts key 2 (LRU)
 // Order: [1, 3]
 
-console.log(lru.get(2)); // -1
+console.log(lru.get(2)) // -1
 
-lru.put(1, 150);
+lru.put(1, 150)
 // Updates key 1 and makes it MRU
 // Order: [3, 1]
 
-lru.put(4, 400);
+lru.put(4, 400)
 // Evicts key 3 (LRU)
 // Order: [1, 4]
 
-console.log(lru.get(1)); // 150
-console.log(lru.get(3)); // -1
-console.log(lru.get(4)); // 400
+console.log(lru.get(1)) // 150
+console.log(lru.get(3)) // -1
+console.log(lru.get(4)) // 400
 
 // Final order: [1, 4]
